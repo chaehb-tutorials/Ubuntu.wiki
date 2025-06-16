@@ -78,8 +78,8 @@ sudo timescaledb-tune --quiet --yes
 
 sudo systemctl restart postgresql
 
+sudo -u postgres psql -d database_name
 
-sudo -u postgres psql
 # in psql console
 postgres=# \password
 postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb;
@@ -90,7 +90,8 @@ postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb_toolkit;
 ```sh
 sudo apt install postgresql-17-pgvector postgresql-17-age
 
-sudo -u postgres psql
+sudo -u postgres psql -d database_name
+
 # in psql console
 postgres=# CREATE EXTENSION IF NOT EXISTS vector;
 postgres=# CREATE EXTENSION IF NOT EXISTS age;
