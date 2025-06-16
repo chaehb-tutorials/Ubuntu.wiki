@@ -17,7 +17,7 @@ echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.bashrc
 ## 3. Erlang & Elixir & Phoenix
 ```bash
 # Install dependencies
-sudo apt install automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git
+sudo apt install automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git inotify-tools
 
 mise use -g erlang
 mise use -g elixir
