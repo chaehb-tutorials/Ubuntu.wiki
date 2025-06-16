@@ -1,0 +1,96 @@
+# Ubuntu Enviroment Setup
+> Ubuntu 24.04 LTS on multipass
+
+## 1. Common Packages
+```bash
+sudo apt install build-essential
+```
+
+## 2. mise
+```bash
+curl https://mise.run | sh
+# and then
+echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.bashrc
+# re-login
+```
+
+## 3. Erlang & Elixir & Phoenix
+```bash
+# Install dependencies
+sudo apt install automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git
+
+mise use -g erlang
+mise use -g elixir
+
+# setup hex
+mix local.hex
+
+# install phoenix
+mix archive.install hex phx_new
+
+# or with a specific version
+# mix archive.install hex phx_new <VERSION>
+```
+
+## 4. Rust
+```sh
+mise use -g rust
+
+# some other languages
+# mise use -g zig
+# mise use -g go
+```
+
+## 5. PostgreSQL
+```sh
+sudo apt install -y postgresql-common
+sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
+#sudo apt update
+sudo apt -y install postgresql
+```
+
+> /etc/postgresql/17/main/postgresql.conf
+```sh
+# uncommented and change
+listen_addresses = '*'          # what IP address(es) to listen on;
+```
+> /etc/postgresql/17/main/pg_hba.conf
+```sh
+# add local network access
+host    all             all             192.168.64.0/24         scram-sha-256
+```
+
+> apply changed configurations
+```sh
+sudo systemctl restart postgresql
+```
+
+### 5.1 Timescaledb
+```sh
+echo "deb https://packagecloud.io/timescale/timescaledb/ubuntu/ $(lsb_release -c -s) main" | sudo tee /etc/apt/sources.list.d/timescaledb.list
+wget --quiet -O - https://packagecloud.io/timescale/timescaledb/gpgkey | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/timescaledb.gpg
+
+sudo apt update
+
+sudo apt install timescaledb-2-postgresql-17 timescaledb-toolkit-postgresql-17
+
+sudo timescaledb-tune --quiet --yes
+
+sudo systemctl restart postgresql
+
+
+sudo -u postgres psql
+# in psql console
+postgres=# \password
+postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb;
+postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb_toolkit;
+```
+
+### 5.2 Apache AGE
+```sh
+sudo apt install postgresql-17-age
+
+sudo -u postgres psql
+# in psql console
+postgres=# CREATE EXTENSION IF NOT EXISTS age;
+```
