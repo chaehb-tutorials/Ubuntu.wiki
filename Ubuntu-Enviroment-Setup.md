@@ -1,6 +1,11 @@
 # Ubuntu Enviroment Setup
 > Ubuntu 24.04 LTS on multipass
 
+## 0. Set Timezone
+```bash
+sudo timedatectl set-timezone Asia/Seoul
+```
+
 ## 1. Common Packages
 ```bash
 sudo apt install build-essential
