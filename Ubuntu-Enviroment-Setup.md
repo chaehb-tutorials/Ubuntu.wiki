@@ -50,7 +50,8 @@ mise use -g rust
 ```sh
 sudo apt install -y postgresql-common
 sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
-#sudo apt update
+sudo apt update
+#sudo apt upgrade #if updates available
 sudo apt -y install postgresql
 ```
 
