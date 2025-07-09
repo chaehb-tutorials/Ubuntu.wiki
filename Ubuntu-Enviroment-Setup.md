@@ -102,3 +102,10 @@ sudo -u postgres psql -d database_name
 postgres=# CREATE EXTENSION IF NOT EXISTS vector;
 postgres=# CREATE EXTENSION IF NOT EXISTS age;
 ```
+
+## 6 LXQT Desktop
+```bash
+sudo apt install slim
+sudo apt install lubuntu-desktop
+sudo reboot
+```
