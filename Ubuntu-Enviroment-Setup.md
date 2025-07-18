@@ -7,8 +7,13 @@ sudo timedatectl set-timezone Asia/Seoul
 ```
 
 ## 1. Common Packages
+### Build Essential
 ```bash
-sudo apt install build-essential
+sudo apt install build-essential kitty-terminfo
+```
+### Kitty Terminal
+```bash
+sudo apt install kitty-terminfo
 ```
 
 ## 2. mise
@@ -101,6 +106,22 @@ sudo -u postgres psql -d database_name
 # in psql console
 postgres=# CREATE EXTENSION IF NOT EXISTS vector;
 postgres=# CREATE EXTENSION IF NOT EXISTS age;
+```
+### 5.3 Citus
+```bash
+# manual
+curl https://install.citusdata.com/community/deb.sh | sudo bash
+
+# repository
+#curl https://install.citusdata.com/community/deb.sh > add-citus-repo.sh
+#sudo bash add-citus-repo.sh
+
+# if error in ubuntu 24.04,
+# In /etc/apt/sources.list.d/citusdata_community.list, change noble to jammy
+sudo apt install postgresql-{postgresql version}-citus-{citus version}
+
+# preload citus extension
+sudo pg_conftool {postgresql version} main set shared_preload_libraries citus
 ```
 
 ## 6 LXQT Desktop

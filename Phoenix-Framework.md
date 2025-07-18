@@ -12,14 +12,14 @@ mix phx.new project_name --binary-id --no-assets --no-html # --no-mailer --no-ge
 
 ## Create Datatabase
 ```sql
-CREATE DATABASE "platform_dev"
+CREATE DATABASE "database_name"
     WITH
-    OWNER = postgres
-    TEMPLATE = template0
     ENCODING = 'UTF8'
+    LC_COLLATE = 'C.UTF-8'
+    LC_CTYPE = 'C.UTF-8'
     BUILTIN_LOCALE = 'C.UTF-8'
     LOCALE_PROVIDER = 'builtin'
-    TABLESPACE = pg_default
     CONNECTION LIMIT = -1
+    TEMPLATE = template0
     IS_TEMPLATE = False;
 ```
