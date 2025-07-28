@@ -99,13 +99,16 @@ postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb_toolkit;
 
 ### 5.2 Apache AGE
 ```sh
-sudo apt install postgresql-17-pgvector postgresql-17-age
+sudo apt install postgresql-17-pgvector pgvectorscale-postgresql-17 postgresql-17-age
 
 sudo -u postgres psql -d database_name
 
 # in psql console
 postgres=# CREATE EXTENSION IF NOT EXISTS vector;
+
 postgres=# CREATE EXTENSION IF NOT EXISTS age;
+postgres=# LOAD 'age';
+postgres=# SET search_path = ag_catalog, "$user", public;
 ```
 ### 5.3 Citus
 ```bash
