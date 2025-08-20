@@ -148,3 +148,9 @@ XMODIFIERS=@im=fcitx
 sudo reboot
 ```
 > After reboot, run fcitx 5 Configuration, add hangul and transition shortcut
+
+## 8 Google Chrome
+```bash
+wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+sudo apt install google-chrome-stable_current_amd64.deb
+```
