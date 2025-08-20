@@ -133,3 +133,18 @@ sudo apt install slim
 sudo apt install lubuntu-desktop
 sudo reboot
 ```
+## 7 Lubuntu Korean Input
+```bash
+sudo apt install fcitx5 fcitx5-hangul kde-config-fcitx5
+```
+> /etc/environment
+```bash
+# add next lines
+GTK_IM_MODULE=fcitx
+QT_IM_MODULE=fcitx
+XMODIFIERS=@im=fcitx
+```
+```bash
+sudo reboot
+```
+> After reboot, run fcitx 5 Configuration, add hangul and transition shortcut
