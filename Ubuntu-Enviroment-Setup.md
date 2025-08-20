@@ -21,6 +21,7 @@ curl https://mise.run | sh
 # and then
 echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.bashrc
 # re-login
+mise doctor
 ```
 
 ## 3. Erlang & Elixir & Phoenix
