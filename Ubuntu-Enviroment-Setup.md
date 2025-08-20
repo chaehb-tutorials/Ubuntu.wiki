@@ -9,8 +9,7 @@ sudo timedatectl set-timezone Asia/Seoul
 ## 1. Common Packages
 ### Build Essential
 ```bash
-sudo apt install build-essential kitty-terminfo
-```
+sudo apt install build-essential
 ### Kitty Terminal
 ```bash
 sudo apt install kitty-terminfo
