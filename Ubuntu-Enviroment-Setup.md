@@ -135,6 +135,8 @@ sudo reboot
 ```
 
 ## 7 Lubuntu 
+#### Add Chrome, Android Studio from their sites
+
 #### Install Plasma Discover
 ```bash
 sudo apt install plasma-discover plasma-discover-backend-flatpak
@@ -146,5 +148,5 @@ sudo apt install plasma-discover plasma-discover-backend-flatpak
 # korean input
 fcitx5 fcitx5-hangul
 # IDE
-Zed, Android Studio, Visual Studio Code
+Zed, Visual Studio Code
 ```
