@@ -133,24 +133,18 @@ sudo apt install slim
 sudo apt install lubuntu-desktop
 sudo reboot
 ```
-## 7 Lubuntu Korean Input
-```bash
-sudo apt install fcitx5 fcitx5-hangul kde-config-fcitx5
-```
-> /etc/environment
-```bash
-# add next lines
-GTK_IM_MODULE=fcitx
-QT_IM_MODULE=fcitx
-XMODIFIERS=@im=fcitx
-```
-```bash
-sudo reboot
-```
-> After reboot, run fcitx 5 Configuration, add hangul and transition shortcut
 
-## 8 Google Chrome
+## 7 Lubuntu 
+#### Install Plasma Discover
 ```bash
-wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-sudo apt install google-chrome-stable_current_amd64.deb
+sudo apt install plasma-discover plasma-discover-backend-flatpak
+```
+#### add flatpak hub in Discover Settings
+ 
+#### Add Applications with Discover
+```
+# korean input
+fcitx5 fcitx5-hangul
+# IDE
+Zed, Android Studio, Visual Studio Code
 ```
