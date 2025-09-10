@@ -16,10 +16,9 @@ sudo apt install kitty-terminfo
 ```
 
 ## 2. mise
-```bash
-curl https://mise.run | sh
+# follow install instructions on mise homepage
 # and then
-echo "eval \"\$(/home/ubuntu/.local/bin/mise activate bash)\"" >> ~/.bashrc
+echo 'eval "$(mise activate bash)"' >> ~/.bashrc
 # re-login
 mise doctor
 ```
