@@ -28,8 +28,8 @@ mise doctor
 # Install dependencies
 sudo apt install default-jdk-headless automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git inotify-tools
 
-mise use -g erlang
-mise use -g elixir
+mise use -g erlang@latest
+mise use -g elixir@latest
 
 # setup hex
 mix local.hex
@@ -43,11 +43,12 @@ mix archive.install hex phx_new
 
 ## 4. Rust
 ```sh
-mise use -g rust
+mise use -g rust@latest
 
-# some other languages
-# mise use -g zig
-# mise use -g go
+# some other languages if you want
+
+# mise use -g zig@latest
+# mise use -g go@latest
 ```
 
 ## 5. PostgreSQL
