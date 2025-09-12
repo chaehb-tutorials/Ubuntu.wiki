@@ -9,24 +9,31 @@ sudo timedatectl set-timezone Asia/Seoul
 ## 1. Common Packages
 ### Build Essential
 ```bash
-sudo apt install build-essential
-### Kitty Terminal
-```bash
-sudo apt install kitty-terminfo
+# add git repository
+sudo add-apt-repository ppa:git-core/ppa -y
+
+## essential packages
+sudo apt install build-essential kitty-terminfo git git-lfs default-jdk gpg wget curl
 ```
 
 ## 2. mise
 # follow install instructions on mise homepage
+sudo install -dm 755 /etc/apt/keyrings
+wget -qO - https://mise.jdx.dev/gpg-key.pub | gpg --dearmor | sudo tee /etc/apt/keyrings/mise-archive-keyring.gpg 1> /dev/null
+echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.gpg arch=amd64] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list
+sudo apt update
+sudo apt install mise
+
 # and then
 echo 'eval "$(mise activate bash)"' >> ~/.bashrc
-# re-login
+# relaunch terminal 
 mise doctor
 ```
 
 ## 3. Erlang & Elixir & Phoenix
 ```bash
 # Install dependencies
-sudo apt install default-jdk-headless automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git inotify-tools
+sudo apt install default-jdk automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git inotify-tools
 
 mise use -g erlang@latest
 mise use -g elixir@latest
@@ -53,11 +60,15 @@ mise use -g rust@latest
 
 ## 5. PostgreSQL
 ```sh
-sudo apt install -y postgresql-common
+sudo apt install postgresql-common
 sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 sudo apt update
 #sudo apt upgrade #if updates available
 sudo apt -y install postgresql
+
+# setup password
+sudo -u postgres psql
+postgres=# \password
 ```
 
 > /etc/postgresql/17/main/postgresql.conf
@@ -92,7 +103,6 @@ sudo systemctl restart postgresql
 sudo -u postgres psql -d database_name
 
 # in psql console
-postgres=# \password
 postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb;
 postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb_toolkit;
 ```
@@ -110,7 +120,7 @@ postgres=# CREATE EXTENSION IF NOT EXISTS age;
 postgres=# LOAD 'age';
 postgres=# SET search_path = ag_catalog, "$user", public;
 ```
-### 5.3 Citus
+### 5.3 Citus - cloud postgresql
 ```bash
 # manual
 curl https://install.citusdata.com/community/deb.sh | sudo bash
@@ -127,26 +137,53 @@ sudo apt install postgresql-{postgresql version}-citus-{citus version}
 sudo pg_conftool {postgresql version} main set shared_preload_libraries citus
 ```
 
-## 6 LXQT Desktop
+## 6 Install IDE, Editors
 ```bash
-sudo apt install slim
-sudo apt install lubuntu-desktop
-sudo reboot
+# Visual Studio Code
+sudo snap install code --classic
+
+# Android Studio
+sudo snap install android-studio --classic
+# or install `App Center`
+
+# Zed
+curl -f https://zed.dev/install.sh | sh
+echo 'export PATH=$HOME/.local/bin:$PATH' >> ~/.bashrc
+
+# for Ubuntu Desktop
+cp ~/.local/zed.app/share/applications/zed.desktop ~/.local/share/applications/dev.zed.Zed.desktop
+sed -i "s|Icon=zed|Icon=$HOME/.local/zed.app/share/icons/hicolor/512x512/apps/zed.png|g" ~/.local/share/applications/dev.zed.Zed.desktop
+sed -i "s|Exec=zed|Exec=$HOME/.local/zed.app/libexec/zed-editor|g" ~/.local/share/applications/dev.zed.Zed.desktop
 ```
 
-## 7 Lubuntu 
-#### Add Chrome, Android Studio from their sites
+## 7 SDK
+### 7.1 Android SDK
+> Use `Android Studio` 
+> After install SDK, you must install `Android SDK Command-Line Tools`
 
-#### Install Plasma Discover
+### 7.2 Flutter SDK
 ```bash
-sudo apt install plasma-discover plasma-discover-backend-flatpak
-```
-#### add flatpak hub in Discover Settings
- 
-#### Add Applications with Discover
-```
-# korean input
-fcitx5 fcitx5-hangul
-# IDE
-Zed, Visual Studio Code
+sudo apt install curl git unzip xz-utils zip libglu1-mesa
+sudo apt install libc6:amd64 libstdc++6:amd64 lib32z1 libbz2-1.0:amd64
+
+# download flutter sdk archive
+tar -xf /download/path/flutter_linux_x.xx.x-stable.tar.xz -C /parent_path/to/install/
+# add flutter/bin path to $PATH
+
+# add plugins or extensions for each IDE,Editor
+
+# check install and dependencies
+flutter doctor
+
+# for Android Toolchain Fix
+flutter config --android-sdk /your/android/sdk/installed/path
+
+flutter doctor
+flutter doctor --android-licenses
+
+# for Linux Toolchain Fix 
+## ex) Ubuntu Desktop
+sudo apt install clang cmake ninja-build pkg-config mesa-utils libgtk-3-dev
+
+flutter doctor
 ```
