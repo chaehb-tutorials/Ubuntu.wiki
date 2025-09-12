@@ -160,6 +160,11 @@ sed -i "s|Exec=zed|Exec=$HOME/.local/zed.app/libexec/zed-editor|g" ~/.local/shar
 ### 7.1 Android SDK
 > Use `Android Studio` 
 > After install SDK, you must install `Android SDK Command-Line Tools`
+> .bashrc
+```bash
+export ANDROID_HOME=/android-sdk/path
+export PATH=$ANDROID_HOME/platform-tools:$PATH
+```
 
 ### 7.2 Flutter SDK
 ```bash
