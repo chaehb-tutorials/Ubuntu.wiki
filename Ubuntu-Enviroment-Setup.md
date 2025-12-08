@@ -73,7 +73,7 @@ mise use -g rust@latest
 > Usage
 ```sh
 gh auth login
-# paste authentication token: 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
+# paste authentication token: ghp_xxxxxx
 ```
 
 ## 5. PostgreSQL
