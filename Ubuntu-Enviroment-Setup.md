@@ -13,7 +13,7 @@ sudo timedatectl set-timezone Asia/Seoul
 sudo add-apt-repository ppa:git-core/ppa -y
 
 ## essential packages
-sudo apt install build-essential kitty-terminfo git git-lfs default-jdk gpg wget curl
+sudo apt install build-essential kitty-terminfo git git-lfs default-jdk-headless gpg wget curl
 ```
 
 ## 2. mise
@@ -33,7 +33,7 @@ mise doctor
 ## 3. Erlang & Elixir & Phoenix
 ```bash
 # Install dependencies
-sudo apt install default-jdk automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git inotify-tools
+sudo apt install default-jdk-headless automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git inotify-tools
 
 mise use -g erlang@latest
 mise use -g elixir@latest
