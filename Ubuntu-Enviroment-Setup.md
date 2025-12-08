@@ -58,6 +58,24 @@ mise use -g rust@latest
 # mise use -g go@latest
 ```
 
+## 5. Github CLI
+```sh
+(type -p wget >/dev/null || (sudo apt update && sudo apt install wget -y)) \
+	&& sudo mkdir -p -m 755 /etc/apt/keyrings \
+	&& out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg \
+	&& cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null \
+	&& sudo chmod go+r /etc/apt/keyrings/githubcli-archive-keyring.gpg \
+	&& sudo mkdir -p -m 755 /etc/apt/sources.list.d \
+	&& echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
+	&& sudo apt update \
+	&& sudo apt install gh -y
+```
+> Usage
+```sh
+gh auth login
+# paste authentication token: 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
+```
+
 ## 5. PostgreSQL
 ```sh
 sudo apt install postgresql-common
@@ -108,6 +126,7 @@ postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb_toolkit;
 ```
 
 ### 5.2 Apache AGE
+> Package Install
 ```sh
 sudo apt install postgresql-17-pgvector pgvectorscale-postgresql-17 postgresql-17-age
 
@@ -120,6 +139,19 @@ postgres=# CREATE EXTENSION IF NOT EXISTS age;
 postgres=# LOAD 'age';
 postgres=# SET search_path = ag_catalog, "$user", public;
 ```
+> Source Compile (if not packaging e.g. PG18)
+```sh
+#if needed
+sudo apt install postgresql-client-18 postgresql-doc-18 libpq-dev postgresql-server-dev-18
+sudo apt install libreadline-dev zlib1g-dev flex bison
+git clone --branch PG18 --single-branch https://github.com/apache/age.git
+
+#in cloned directory
+pg_config
+make
+sudo make install
+```
+
 ### 5.3 Citus - cloud postgresql
 ```bash
 # manual
