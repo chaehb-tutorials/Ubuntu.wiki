@@ -25,9 +25,10 @@ curl -fSs https://mise.jdx.dev/gpg-key.pub | sudo tee /etc/apt/keyrings/mise-arc
 echo "deb [signed-by=/etc/apt/keyrings/mise-archive-keyring.pub arch=amd64] https://mise.jdx.dev/deb stable main" | sudo tee /etc/apt/sources.list.d/mise.list 
 sudo apt update 
 sudo apt install -y mise
-```
+
 # and then
 echo 'eval "$(mise activate bash)"' >> ~/.bashrc
+
 # relaunch terminal 
 mise doctor
 ```
