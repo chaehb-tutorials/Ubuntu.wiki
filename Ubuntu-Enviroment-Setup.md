@@ -83,7 +83,7 @@ sudo apt install postgresql-common
 sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 sudo apt update
 #sudo apt upgrade #if updates available
-sudo apt -y install postgresql
+sudo apt -y install postgresql postgresql-doc libpq-dev postgresql-server-dev-18
 
 # setup password
 sudo -u postgres psql
@@ -113,7 +113,7 @@ wget --quiet -O - https://packagecloud.io/timescale/timescaledb/gpgkey | sudo gp
 
 sudo apt update
 
-sudo apt install timescaledb-2-postgresql-17 timescaledb-toolkit-postgresql-17
+sudo apt install timescaledb-2-postgresql-18 timescaledb-toolkit-postgresql-18
 
 sudo timescaledb-tune --quiet --yes
 
@@ -129,7 +129,8 @@ postgres=# CREATE EXTENSION IF NOT EXISTS timescaledb_toolkit;
 ### 5.2 Apache AGE
 > Package Install
 ```sh
-sudo apt install postgresql-17-pgvector pgvectorscale-postgresql-17 postgresql-17-age
+sudo apt install postgresql-18-pgvector pgvectorscale-postgresql-18 
+sudo apt install postgresql-18-age
 
 sudo -u postgres psql -d database_name
 
@@ -143,7 +144,7 @@ postgres=# SET search_path = ag_catalog, "$user", public;
 > Source Compile (if not packaging e.g. PG18)
 ```sh
 #if needed
-sudo apt install postgresql-client-18 postgresql-doc-18 libpq-dev postgresql-server-dev-18
+#sudo apt install postgresql-client-18 postgresql-doc-18 libpq-dev postgresql-server-dev-18
 sudo apt install libreadline-dev zlib1g-dev flex bison
 git clone --branch PG18 --single-branch https://github.com/apache/age.git
 
@@ -168,6 +169,19 @@ sudo apt install postgresql-{postgresql version}-citus-{citus version}
 
 # preload citus extension
 sudo pg_conftool {postgresql version} main set shared_preload_libraries citus
+```
+
+### 5.4 SynchDB
+```bash
+wget https://github.com/Hornetlabs/synchdb/releases/download/vX.X/postgresql-xx-synchdb_xxx_amd64.deb
+
+JAVA_PATH=$(which java)
+JRE_HOME_PATH=$(readlink -f ${JAVA_PATH} | sed 's:/bin/java::')
+JRE_LIB_PATH=${JRE_HOME_PATH}/lib
+echo "$JRE_LIB_PATH" | sudo tee /etc/ld.so.conf.d/java.conf
+sudo ldconfig
+
+sudo dpkg -i postgresql-xx-synchdb_xxx_amd64.deb
 ```
 
 ## 6 Install IDE, Editors
