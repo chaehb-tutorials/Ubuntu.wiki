@@ -10,16 +10,18 @@ mix phx.new project_name --binary-id # --no-install
 mix phx.new project_name --binary-id --no-assets --no-html # --no-mailer --no-gettext --no-install
 ```
 
-## Create Datatabase
-```sql
-CREATE DATABASE "database_name"
-    WITH
-    ENCODING = 'UTF8'
-    LC_COLLATE = 'C.UTF-8'
-    LC_CTYPE = 'C.UTF-8'
-    BUILTIN_LOCALE = 'C.UTF-8'
-    LOCALE_PROVIDER = 'builtin'
-    CONNECTION LIMIT = -1
-    TEMPLATE = template0
-    IS_TEMPLATE = False;
+## Locale Provider Settings
+## initdb
+```bash
+# stop postgresql service and remove or clean postgresql data directory
+sudo systemctl stop postgresql
+sudo rm -rf /var/lib/postgresql/xx/main
+
+# re-run initdb command in postgres account
+sudo su postgres
+/usr/lib/postgresql/18/bin/initdb -D /var/lib/postgresql/18/main --locale-provider=builtin --builtin-locale=PG_UNICODE_FAST --encoding=UTF8
+# return default account
+exit
+# start postgresql service
+sudo systemctl start postgresql
 ```
