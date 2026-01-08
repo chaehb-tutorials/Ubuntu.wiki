@@ -1,9 +1,11 @@
 # Ubuntu Enviroment Setup
 > Ubuntu 24.04 LTS on multipass
 
-## 0. Set Timezone
+## 0. Timezone and disable esm compliances
 ```bash
 sudo timedatectl set-timezone Asia/Seoul
+
+sudo dpkg-divert --divert /etc/apt/apt.conf.d/20apt-esm-hook.conf.bak --rename --local /etc/apt/apt.conf.d/20apt-esm-hook.conf
 ```
 
 ## 1. Common Packages
