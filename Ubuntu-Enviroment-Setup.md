@@ -5,6 +5,9 @@
 ```bash
 sudo timedatectl set-timezone Asia/Seoul
 
+# Disable messages when run th apt command like:
+# Get another security update through Ubuntu Pro with 'esm-apps' enabled:
+#  git-lfs
 sudo dpkg-divert --divert /etc/apt/apt.conf.d/20apt-esm-hook.conf.bak --rename --local /etc/apt/apt.conf.d/20apt-esm-hook.conf
 ```
 
