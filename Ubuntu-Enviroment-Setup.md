@@ -94,6 +94,22 @@ sudo apt update
 #sudo apt upgrade #if updates available
 sudo apt -y install postgresql postgresql-doc libpq-dev postgresql-server-dev-18
 
+## Locale Provider Settings
+## initdb
+```bash
+# stop postgresql service and remove or clean postgresql data directory
+sudo systemctl stop postgresql
+sudo rm -rf /var/lib/postgresql/xx/main
+
+# re-run initdb command in postgres account
+sudo su postgres
+/usr/lib/postgresql/18/bin/initdb -D /var/lib/postgresql/18/main --locale-provider=builtin --builtin-locale=PG_UNICODE_FAST --encoding=UTF8
+# return default account
+exit
+# start postgresql service
+sudo systemctl start postgresql
+```
+
 # setup password
 sudo -u postgres psql
 postgres=# \password
