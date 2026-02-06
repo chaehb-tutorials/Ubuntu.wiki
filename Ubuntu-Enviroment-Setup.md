@@ -21,7 +21,8 @@ sudo add-apt-repository ppa:git-core/ppa -y
 sudo apt install build-essential kitty-terminfo git git-lfs default-jdk-headless gpg wget curl
 ```
 
-## 2. mise
+## 2. mise & homebrew
+# 2.1 mise
 ```bash
 # follow install instructions on mise homepage
 sudo apt update -y && sudo apt install -y curl 
@@ -36,6 +37,13 @@ echo 'eval "$(mise activate bash)"' >> ~/.bashrc
 
 # relaunch terminal 
 mise doctor
+```
+
+# 2.2 Homebrew
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv bash)"' >>  ~/.bashrc #/home/{your_home}/.bashrc
 ```
 
 ## 3. Erlang & Elixir & Phoenix
@@ -261,4 +269,19 @@ flutter doctor --android-licenses
 sudo apt install clang cmake ninja-build pkg-config mesa-utils libgtk-3-dev
 
 flutter doctor
+```
+## 8 Podman
+```bash
+sudo apt insall uidmap slirp4netns
+
+brew install podman
+
+sudo mount --make-shared /
+```
+> if wsl, /etc/wsl.conf
+```ini
+[boot]
+...
+command = "mount --make-shared /"
+...
 ```
