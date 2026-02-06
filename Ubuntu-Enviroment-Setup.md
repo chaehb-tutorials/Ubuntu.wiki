@@ -42,6 +42,8 @@ mise doctor
 ```bash
 # Install dependencies
 sudo apt install default-jdk-headless automake autoconf libncurses5-dev openssl libssl-dev fop xsltproc unixodbc-dev git inotify-tools
+# disable wxwidget support
+export KERL_CONFIGURE_OPTIONS="--without-wx"
 
 mise use -g erlang@latest
 mise use -g elixir@latest
