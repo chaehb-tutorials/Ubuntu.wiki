@@ -271,6 +271,8 @@ sudo apt install clang cmake ninja-build pkg-config mesa-utils libgtk-3-dev
 flutter doctor
 ```
 ## 8 Podman
+### 8.1 Install
+> https://software.opensuse.org/download/package?package=podman&project=home%3Aalvistack
 ```bash
 sudo apt insall uidmap slirp4netns
 
@@ -284,4 +286,11 @@ sudo mount --make-shared /
 ...
 command = "mount --make-shared /"
 ...
+```
+### 8.2 Valkey
+```bash
+podman run -d --name valkey --network host valkey/valkey valkey-server --user valkey on +@all '>valkey' --user default off
+```
+> Podman Quadlet : 
+```ini
 ```
