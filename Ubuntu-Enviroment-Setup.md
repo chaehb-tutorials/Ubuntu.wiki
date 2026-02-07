@@ -273,6 +273,7 @@ flutter doctor
 ## 8 Podman
 ### 8.1 Install
 > https://software.opensuse.org/download/package?package=podman&project=home%3Aalvistack
+> or Using Homebrew
 ```bash
 sudo apt insall uidmap slirp4netns
 
@@ -293,4 +294,23 @@ podman run -d --name valkey --network host valkey/valkey valkey-server --user va
 ```
 > Podman Quadlet : 
 ```ini
+[Unit]
+Description=Valkey Server
+After=local-fs.target
+Wants=network-online.target
+
+[Container]
+Image=valkey/valkey
+ContainerName=valkey
+Network=host
+Exec=valkey-server --user valkey on +@all '>valkey' --user default off
+
+[Service]
+Restart=always
+TimeoutStartSec=120
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target
+
 ```
