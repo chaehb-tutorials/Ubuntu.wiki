@@ -277,11 +277,12 @@ flutter doctor
 ```
 ## 8 Podman
 ### 8.1 Install
-> https://software.opensuse.org/download/package?package=podman&project=home%3Aalvistack
+> ppa : https://software.opensuse.org/download/package?package=podman&project=home%3Aalvistack
 ```bash
 sudo apt install uidmap slirp4netns
 sudo apt install podman
 sudo mount --make-shared /
+sudo loginctl enable-linger $USER
 ```
 > Using Homebrew
 ```bash
@@ -290,6 +291,8 @@ sudo apt install uidmap slirp4netns
 brew install podman
 
 sudo mount --make-shared /
+
+sudo loginctl enable-linger $USER
 
 # fix generators
 sudo ln -s /home/linuxbrew/.linuxbrew/opt/podman/libexec/podman/quadlet /usr/lib/systemd/user-generators/podman-user-generator
