@@ -77,6 +77,11 @@ mise use -g rust@latest
 ```
 
 ## 5. Github CLI
+> Homebrew
+```sh
+brew install gh
+```
+> Manual install
 ```sh
 sudo mkdir -p -m 755 /etc/apt/keyrings 
 out=$(mktemp) && wget -nv -O$out https://cli.github.com/packages/githubcli-archive-keyring.gpg && cat $out | sudo tee /etc/apt/keyrings/githubcli-archive-keyring.gpg > /dev/null 
@@ -98,7 +103,7 @@ sudo apt install postgresql-common
 sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
 sudo apt update
 #sudo apt upgrade #if updates available
-sudo apt -y install postgresql postgresql-doc libpq-dev postgresql-server-dev-18
+sudo apt -y install postgresql postgresql-doc # libpq-dev postgresql-server-dev-18
 
 ## Locale Provider Settings
 ## initdb
@@ -121,12 +126,12 @@ sudo -u postgres psql
 postgres=# \password
 ```
 
-> /etc/postgresql/17/main/postgresql.conf
+> /etc/postgresql/xx/main/postgresql.conf
 ```sh
 # uncommented and change
 listen_addresses = '*'          # what IP address(es) to listen on;
 ```
-> /etc/postgresql/17/main/pg_hba.conf
+> /etc/postgresql/xx/main/pg_hba.conf
 ```sh
 # add local network access
 host    all             all             192.168.64.0/24         scram-sha-256
