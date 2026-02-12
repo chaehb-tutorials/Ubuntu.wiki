@@ -280,7 +280,7 @@ flutter doctor
 > https://software.opensuse.org/download/package?package=podman&project=home%3Aalvistack
 > or Using Homebrew
 ```bash
-sudo apt insall uidmap slirp4netns
+sudo apt install uidmap slirp4netns
 
 brew install podman
 
